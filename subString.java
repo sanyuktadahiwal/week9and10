@@ -11,17 +11,14 @@ public class subString {
         String subStr = str.substring(startIndex, endIndex);
         System.out.println("The substring is: " + subStr);
 
-        boolean isSubString = true;
+        boolean isSubString;
         
-        if (charAt(str)==charAt(subStr)){
+        if (charAt(str, startIndex) == charAt(subStr, 0) && charAt(str, endIndex - 1) == charAt(subStr, subStr.length() - 1)) {
             isSubString = true;
+            System.out.println("The substring is a valid substring of the original string.");
         } else {
             isSubString = false;
-        }
-        if (isSubString) {
-            System.out.println("The substring is a part of the original string.");
-        } else {
-            System.out.println("The substring is not a part of the original string.");
+            System.out.println("The substring is not a valid substring of the original string.");
         }
     }
 }
